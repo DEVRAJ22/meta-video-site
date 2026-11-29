@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Frame — a considered collection of films, stories, and moving images." />
+    <title>All Videos — Frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-row">
+        <a class="brand" href="/" aria-label="Frame home"><span class="brand-mark">F</span><span>FRAME</span></a>
+        <div class="search-wrap">
+          <label class="sr-only" for="search">Search videos</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="search" type="search" placeholder="Search films, subjects, places" autocomplete="off" />
+          <kbd>⌘ K</kbd>
+          <div id="suggestions" class="suggestions" aria-live="polite"></div>
+        </div>
+        <nav class="nav-row" aria-label="Primary navigation">
+        <a class="active" data-filter="all" href="/">All videos</a>
+        <a data-filter="top" href="?feed=top">Top videos</a>
+        <a data-filter="views" href="?feed=views">Most viewed</a>
+        <a data-filter="trending" href="?feed=trending">Trending <span class="live-dot"></span></a>
+        <div class="category-menu">
+          <button id="category-button" aria-expanded="false">Categories <span>⌄</span></button>
+          <div id="category-list" class="category-list"></div>
+        </div>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow" id="eyebrow">THE MOVING IMAGE, COLLECTED</p>
+        <div class="intro-line">
+          <h1 id="page-title">All Videos</h1>
+          <p id="result-count">24 selected works</p>
+        </div>
+      </section>
+      <section class="toolbar" aria-label="Video controls">
+        <div class="filter-summary" id="filter-summary">Showing everything</div>
+        <div class="sort-control">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="views">Most viewed</option>
+            <option value="recent">Recently added</option>
+            <option value="short">Duration: shortest</option>
+            <option value="long">Duration: longest</option>
+          </select>
+        </div>
+      </section>
+      <section id="video-grid" class="video-grid" aria-live="polite"></section>
+      <section id="empty-state" class="empty-state" hidden>
+        <p class="eyebrow">NOTHING FOUND</p>
+        <h2>Try a different search.</h2>
+        <button id="clear-search">Clear all filters</button>
+      </section>
+      <button id="load-more" class="load-more">Load more <span>↓</span></button>
+    </main>
+    <footer><a class="brand" href="/"><span class="brand-mark">F</span><span>FRAME</span></a><p>A living catalog of exceptional moving images.</p><span>© 2025 Frame</span></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
