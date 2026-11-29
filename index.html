@@ -31,30 +31,35 @@
           <div id="category-list" class="category-list"></div>
         </div>
         </nav>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
       </div>
     </header>
 
     <main>
-      <section class="intro">
-        <p class="eyebrow" id="eyebrow">THE MOVING IMAGE, COLLECTED</p>
-        <div class="intro-line">
-          <h1 id="page-title">All Videos</h1>
-          <p id="result-count">24 selected works</p>
+      <section class="page-controls">
+        <div class="intro">
+          <p class="eyebrow" id="eyebrow">THE MOVING IMAGE, COLLECTED</p>
+          <div class="intro-line">
+            <h1 id="page-title">All Videos</h1>
+            <p id="result-count">24 selected works</p>
+          </div>
         </div>
-      </section>
-      <section class="toolbar" aria-label="Video controls">
-        <div class="filter-summary" id="filter-summary">Showing everything</div>
-        <div class="sort-control">
-          <label for="sort">Sort by</label>
-          <select id="sort">
-            <option value="featured">Featured</option>
-            <option value="views">Most viewed</option>
-            <option value="recent">Recently added</option>
-            <option value="short">Duration: shortest</option>
-            <option value="long">Duration: longest</option>
-          </select>
-        </div>
+        <section class="toolbar" aria-label="Video controls">
+          <div class="filter-summary" id="filter-summary">Showing everything</div>
+          <div class="view-control">
+            <label for="columns">Columns <span id="columns-value">5</span></label>
+            <input id="columns" type="range" min="3" max="8" value="5" step="1" aria-label="Number of horizontal video cards" />
+          </div>
+          <div class="sort-control">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="views">Most viewed</option>
+              <option value="recent">Recently added</option>
+              <option value="short">Duration: shortest</option>
+              <option value="long">Duration: longest</option>
+            </select>
+          </div>
+        </section>
       </section>
       <section id="video-grid" class="video-grid" aria-live="polite"></section>
       <section id="empty-state" class="empty-state" hidden>
@@ -63,6 +68,7 @@
         <button id="clear-search">Clear all filters</button>
       </section>
       <button id="load-more" class="load-more" hidden>Load more <span>↓</span></button>
+      <button id="back-to-top" class="back-to-top" type="button" aria-label="Go to top">↑</button>
     </main>
     <footer><a class="brand" href="/"><span class="brand-mark">F</span><span>FRAME</span></a><p>A living catalog of exceptional moving images.</p><span>© 2025 Frame</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

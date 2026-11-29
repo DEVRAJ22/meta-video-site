@@ -46,7 +46,7 @@ function filtered(){let {q,category,feed,sort}=state(), term=q.toLowerCase();let
 function card(v){return `<a class="video-card" href="${v.video_link}" aria-label="Watch ${v.video_title}"><div class="thumb"><img src="${v.preload_image_url}" loading="lazy" alt="" /><span class="duration">${v.duration}</span></div><div class="video-info"><h2>${v.video_title}</h2><p>${v.views} views</p></div></a>`}
 function render(){let s=state(), results=filtered(); $('#sort').value=s.sort; let heading=s.q?`Search Results for “${s.q}”`:s.category?titleCase(s.category):s.feed==='trending'?'Trending':s.feed==='top'?'Top Videos':s.feed==='views'?'Most Viewed':'All Videos';document.title=`${heading} — Frame`;$('#page-title').textContent=heading;$('#result-count').textContent=`${results.length} ${results.length===1?'selected work':'selected works'}`;$('#filter-summary').textContent=s.category?`Category: ${titleCase(s.category)}`:s.q?`Matching “${s.q}”`:'Showing everything';grid.innerHTML=results.slice(0,page*12).map(card).join('');$('#empty-state').hidden=results.length>0;document.querySelectorAll('.nav-row a').forEach(a=>a.classList.toggle('active',(a.dataset.filter==='all'&&!s.feed&&!s.category&&!s.q)||a.dataset.filter===s.feed))}
 function categories(){let tags=[...new Set(videos.flatMap(v=>v.tags))].sort();$('#category-list').innerHTML=tags.map(t=>`<a href="?category=${encodeURIComponent(t.toLowerCase())}">${t}</a>`).join('')}
-function suggestions(){let q=search.value.trim().toLowerCase(), box=$('#suggestions');if(!q){box.classList.remove('visible');return}let matches=videos.filter(v=>v.video_title.toLowerCase().includes(q)||v.tags.join(' ').toLowerCase().includes(q)).slice(0,5);box.innerHTML=matches.map(v=>`<button class="suggestion" data-q="${v.video_title}"><span>${v.video_title}</span><small>${v.tags[0]}</small></button>`).join('')||'<div class="suggestion">No matching videos</div>';box.classList.add('visible')}
+function suggestions(){let q=search.value.trim().toLowerCase(), box=$('#suggestions');if(!q){box.classList.remove('visible');return}let tags=[...new Set(videos.flatMap(v=>v.tags).filter(tag=>tag.toLowerCase().includes(q)))].slice(0,5);box.innerHTML=tags.map(tag=>`<button class="suggestion" data-q="${tag}"><span>${tag}</span></button>`).join('')||'<div class="suggestion">No matching tags</div>';box.classList.add('visible')}
 search.addEventListener('input',suggestions);search.addEventListener('keydown',e=>{if(e.key==='Enter'){setUrl({q:search.value.trim(),category:''});$('#suggestions').classList.remove('visible')}});$('#suggestions').addEventListener('click',e=>{let b=e.target.closest('[data-q]');if(b){search.value=b.dataset.q;setUrl({q:b.dataset.q,category:''});$('#suggestions').classList.remove('visible')}});$('#sort').addEventListener('change',e=>setUrl({sort:e.target.value}));$('#clear-search').addEventListener('click',()=>{history.pushState({},'',location.pathname);search.value='';render()});$('#category-button').addEventListener('click',()=>{$('#category-list').classList.toggle('open');$('#category-button').setAttribute('aria-expanded',$('#category-list').classList.contains('open'))});$('#theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('frame-theme',document.body.classList.contains('dark')?'dark':'light')});if(localStorage.getItem('frame-theme')==='dark')document.body.classList.add('dark');window.addEventListener('popstate',render);document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}});loadSupabaseVideos().finally(()=>{categories();render()});
 let loadingMore = false;
 window.addEventListener('scroll', () => {
@@ -60,3 +60,14 @@ window.addEventListener('scroll', () => {
     loadingMore = false;
   }
 });
+const columnSlider=$('#columns'), columnValue=$('#columns-value');
+function applyColumns(value){document.documentElement.style.setProperty('--columns',value);columnValue.textContent=value;localStorage.setItem('frame-columns',value)}
+const savedColumns=localStorage.getItem('frame-columns')||'5';columnSlider.value=savedColumns;applyColumns(savedColumns);
+columnSlider.addEventListener('input',e=>applyColumns(e.target.value));
+
+document.body.classList.add('dark');
+const themeToggle=$('#theme-toggle');if(themeToggle)themeToggle.remove();
+
+const backToTop=$('#back-to-top');
+window.addEventListener('scroll',()=>backToTop.classList.toggle('visible',window.scrollY>500));
+backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
