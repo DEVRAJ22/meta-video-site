@@ -1,20 +1,4 @@
-// Replace this array with rows fetched from your database. Field names mirror the import spreadsheet.
-const fallbackVideos = [
-['The Quiet Geometry of a City','03:42','Architecture, Film','2.4M','https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&q=85','2025-02-18',96],
-['A Day Below the Surface','12:08','Nature, Documentary','864K','https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85','2025-01-08',91],
-['Notes from the Ceramic Studio','06:17','Art, Design, Craft','521K','https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85','2025-02-21',84],
-['Sunrise on Route 1','09:24','Travel, Road','1.2M','https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85','2024-12-12',89],
-['The Last Repair Shop','18:38','Documentary, Music','3.1M','https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=85','2025-02-26',99],
-['In Search of Stillness','04:51','Nature, Travel','748K','https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85','2025-01-29',87],
-['Objects of Desire','07:33','Design, Art','409K','https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=900&q=85','2025-02-09',77],
-['Tokyo at Blue Hour','11:12','Travel, City','1.8M','https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&q=85','2025-02-25',94],
-['The Language of Flowers','05:09','Nature, Art','630K','https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85','2025-01-14',80],
-['A Modernist Home in Mexico','14:22','Architecture, Travel','945K','https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85','2025-02-23',92],
-['The Deep End','08:45','Nature, Documentary','1.1M','https://images.unsplash.com/photo-1560275619-4662e36fa65c?auto=format&fit=crop&w=900&q=85','2024-11-19',81],
-['Form Follows Feeling','04:06','Design, Craft','387K','https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=85','2025-02-06',76],
-['After the Rain','06:49','Nature, City','712K','https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85','2025-02-03',85],
-['An Analog Summer','10:01','Film, Travel','1.4M','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85','2025-02-11',88]
-].map(([video_title,duration,tags,views,preload_image_url,date_added,trending],i)=>({video_id:i+1,video_link:'#',duration,video_title,views,liked_by:Math.floor(2500+i*318),tags:tags.split(', '),preload_image_url,date_added,trending}));
+// Supabase is the only catalog source; fallback sample data is intentionally disabled.
 let videos = [];
 
 function formatViews(views) { return views >= 1000000 ? `${(views / 1000000).toFixed(views % 1000000 ? 1 : 0)}M` : views >= 1000 ? `${Math.round(views / 1000)}K` : String(views); }
