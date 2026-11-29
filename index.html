@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <header class="site-header">
@@ -37,7 +37,6 @@
     <main>
       <section class="page-controls">
         <div class="intro">
-          <p class="eyebrow" id="eyebrow">THE MOVING IMAGE, COLLECTED</p>
           <div class="intro-line">
             <h1 id="page-title">All Videos</h1>
             <p id="result-count">24 selected works</p>
@@ -46,8 +45,8 @@
         <section class="toolbar" aria-label="Video controls">
           <div class="filter-summary" id="filter-summary">Showing everything</div>
           <div class="view-control">
-            <label for="columns">Columns <span id="columns-value">5</span></label>
-            <input id="columns" type="range" min="3" max="8" value="5" step="1" aria-label="Number of horizontal video cards" />
+            <label for="columns">Columns <span id="columns-value">4</span></label>
+            <input id="columns" type="range" min="3" max="8" value="4" step="1" aria-label="Number of horizontal video cards" />
           </div>
           <div class="sort-control">
             <label for="sort">Sort by</label>
@@ -72,7 +71,7 @@
     </main>
     <footer><a class="brand" href="/"><span class="brand-mark">F</span><span>FRAME</span></a><p>A living catalog of exceptional moving images.</p><span>© 2025 Frame</span></footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js?v=2"></script>
-    <script src="app.js?v=2"></script>
+    <script src="supabase-config.js?v=4"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>
