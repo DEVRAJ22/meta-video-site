@@ -15,7 +15,7 @@ const fallbackVideos = [
 ['After the Rain','06:49','Nature, City','712K','https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85','2025-02-03',85],
 ['An Analog Summer','10:01','Film, Travel','1.4M','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85','2025-02-11',88]
 ].map(([video_title,duration,tags,views,preload_image_url,date_added,trending],i)=>({video_id:i+1,video_link:'#',duration,video_title,views,liked_by:Math.floor(2500+i*318),tags:tags.split(', '),preload_image_url,date_added,trending}));
-let videos = fallbackVideos;
+let videos = [];
 
 function formatViews(views) { return views >= 1000000 ? `${(views / 1000000).toFixed(views % 1000000 ? 1 : 0)}M` : views >= 1000 ? `${Math.round(views / 1000)}K` : String(views); }
 function normalizeVideo(row) {
@@ -28,14 +28,26 @@ function normalizeVideo(row) {
 }
 async function loadSupabaseVideos() {
   const config = window.SUPABASE_CONFIG;
-  if (!config?.url || !config?.anonKey || !window.supabase) return;
+  if (!config?.url || !config?.anonKey || !window.supabase) {
+    videos = [];
+    return;
+  }
   try {
     const client = window.supabase.createClient(config.url, config.anonKey);
-    const { data, error } = await client.from('videos').select('video_id, video_link, duration, video_title, views, liked_by, tags, preload_image_url, date_added').order('date_added', { ascending: false });
+    const { data, error } = await client
+      .from('videos')
+      .select('video_id, video_link, duration, video_title, views, liked_by, tags, preload_image_url, date_added')
+      .order('date_added', { ascending: false });
     if (error) throw error;
-    if (data?.length) videos = data.map(normalizeVideo);
+
+    videos = (data || []).map(normalizeVideo);
+
+    client.channel('videos-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'videos' }, () => loadSupabaseVideos())
+      .subscribe();
   } catch (error) {
-    console.warn('Supabase catalog unavailable; displaying local sample data.', error.message);
+    console.warn('Supabase catalog unavailable.', error.message);
+    videos = [];
   }
 }
 
