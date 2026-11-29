@@ -4,10 +4,9 @@ let videos = [];
 function formatViews(views) { return views >= 1000000 ? `${(views / 1000000).toFixed(views % 1000000 ? 1 : 0)}M` : views >= 1000 ? `${Math.round(views / 1000)}K` : String(views); }
 function normalizeVideo(row) {
   const views = Number(row.views || 0);
-  const likes = Number(row.liked_by || 0);
   const ageDays = Math.max(1, (Date.now() - new Date(row.date_added).getTime()) / 86400000);
-  // Normalized ranking: recent view velocity (50%), engagement rate (30%), and freshness (20%).
-  const trending = (views / ageDays) * .5 + (likes / Math.max(views, 1)) * 100000 * .3 + (1 / Math.sqrt(ageDays)) * 100000 * .2;
+  // Ranking uses view velocity and freshness.
+  const trending = (views / ageDays) * .7 + (1 / Math.sqrt(ageDays)) * 100000 * .3;
   return { ...row, views: formatViews(views), tags: Array.isArray(row.tags) ? row.tags : String(row.tags || '').split(',').map(t => t.trim()).filter(Boolean), trending };
 }
 async function loadSupabaseVideos() {
@@ -20,7 +19,7 @@ async function loadSupabaseVideos() {
     const client = window.supabase.createClient(config.url, config.anonKey);
     const { data, error } = await client
       .from('videos')
-      .select('video_id, video_link, duration, video_title, views, liked_by, tags, preload_image_url, date_added')
+      .select('video_link, duration, video_title, views, tags, preload_image_url, date_added')
       .order('date_added', { ascending: false });
     if (error) throw error;
 
@@ -43,7 +42,7 @@ function state(){let p=params();return {q:p.get('q')||'',category:p.get('categor
 function setUrl(changes={}){let p=params();Object.entries(changes).forEach(([k,v])=>v?p.set(k,v):p.delete(k)); history.pushState({},'',`${location.pathname}?${p}`); page=1; render()}
 function titleCase(s){return s.replace(/\b\w/g,c=>c.toUpperCase())}
 function filtered(){let {q,category,feed,sort}=state(), term=q.toLowerCase();let results=videos.filter(v=>(!term||v.video_title.toLowerCase().includes(term)||v.tags.join(' ').toLowerCase().includes(term))&&(!category||v.tags.map(x=>x.toLowerCase()).includes(category.toLowerCase())));let by={views:(a,b)=>viewNum(b.views)-viewNum(a.views),recent:(a,b)=>new Date(b.date_added)-new Date(a.date_added),short:(a,b)=>mins(a.duration)-mins(b.duration),long:(a,b)=>mins(b.duration)-mins(a.duration),trending:(a,b)=>b.trending-a.trending,top:(a,b)=>viewNum(b.views)-viewNum(a.views)};return results.sort(by[sort]||by[feed]||((a,b)=>b.trending-a.trending))}
-function card(v){return `<a class="video-card" href="${v.video_link}" aria-label="Watch ${v.video_title}" title="${v.video_title}"><div class="thumb"><img src="${v.preload_image_url}" loading="lazy" alt="${v.video_title}" /><span class="duration">${v.duration}</span></div><div class="video-info"><h2 title="${v.video_title}">${v.video_title}</h2><p>${v.views} views</p></div></a>`}
+function card(v){const pornstar=v.pornstar?` · ${v.pornstar}`:'';return `<a class="video-card" href="${v.video_link}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${v.video_title}" title="${v.video_title}"><div class="thumb"><img src="${v.preload_image_url}" loading="lazy" alt="${v.video_title}" /><span class="duration">${v.duration}</span></div><div class="video-info"><h2 title="${v.video_title}">${v.video_title}</h2><p>${v.views} views${pornstar}</p></div></a>`}
 function render(){let s=state(), results=filtered(); $('#sort').value=s.sort; let heading=s.q?`Search Results for “${s.q}”`:s.category?titleCase(s.category):s.feed==='trending'?'Trending':s.feed==='top'?'Top Videos':s.feed==='views'?'Most Viewed':'All Videos';document.title=`${heading} — Frame`;$('#page-title').textContent=heading;$('#result-count').textContent=`${results.length} ${results.length===1?'selected work':'selected works'}`;$('#filter-summary').textContent=s.category?`Category: ${titleCase(s.category)}`:s.q?`Matching “${s.q}”`:'Showing everything';grid.innerHTML=results.slice(0,page*12).map(card).join('');$('#empty-state').hidden=results.length>0;document.querySelectorAll('.nav-row a').forEach(a=>a.classList.toggle('active',(a.dataset.filter==='all'&&!s.feed&&!s.category&&!s.q)||a.dataset.filter===s.feed))}
 function categories(){let tags=[...new Set(videos.flatMap(v=>v.tags))].sort();$('#category-list').innerHTML=tags.map(t=>`<a href="?category=${encodeURIComponent(t.toLowerCase())}">${t}</a>`).join('')}
 function suggestions(){let q=search.value.trim().toLowerCase(), box=$('#suggestions');if(!q){box.classList.remove('visible');return}let tags=[...new Set(videos.flatMap(v=>v.tags).filter(tag=>tag.toLowerCase().includes(q)))].slice(0,5);box.innerHTML=tags.map(tag=>`<button class="suggestion" data-q="${tag}"><span>${tag}</span></button>`).join('')||'<div class="suggestion">No matching tags</div>';box.classList.add('visible')}
